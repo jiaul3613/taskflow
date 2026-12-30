@@ -53,5 +53,18 @@ export const updateUser = async (id: number, payload: Partial<NewUser>) => {
 }
 
 export const deleteUser = async (id: number) => {
-	return await userRepository.remove(id)
+	const deletedUser = await userRepository.remove(id)
+
+	if (!deletedUser) {
+		return {
+			ok: false as const,
+			reason: "NOT_FOUND" as const,
+			error: "User not found",
+		}
+	}
+
+	return {
+		ok: true as const,
+		data: deletedUser,
+	}
 }

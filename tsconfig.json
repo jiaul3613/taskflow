@@ -2,6 +2,9 @@
 	"compilerOptions": {
 		"target": "esnext",
 		"module": "esnext",
+		"paths": {
+			"@/*": ["./src/*"]
+		},
 		"types": ["node"],
 		"moduleResolution": "bundler",
 		"outDir": "./dist",
